@@ -132,7 +132,7 @@ export default function Hero() {
                   src={personalInfo.avatar}
                   alt={`Portrait of ${personalInfo.name}`}
                   width="1023"
-                  height="1536"
+                  height="1537"
                   fetchPriority="high"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />

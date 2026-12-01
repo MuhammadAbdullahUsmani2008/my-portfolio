@@ -4,7 +4,7 @@ export const personalInfo = {
   role: "Full Stack Developer",
   location: "Pakistan",
   email: "muhamadabdullahusmani@gmail.com",
-  avatar: "/profile.jpeg",
+  avatar: "/profile.png",
   logo: "/logo.png",
   resume: "/Muhammad_Abdullah_Usmani_Resume.pdf",
   github: "https://github.com/MuhammadAbdullahUsmani2008",
