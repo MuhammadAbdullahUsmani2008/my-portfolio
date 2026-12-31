@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { skillGroups } from "../data/portfolioData";
 import { Reveal, SectionHeading } from "./ui";
 
@@ -27,7 +27,7 @@ export default function Skills() {
                 <h3 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">{g.title}</h3>
                 <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-muted">{g.blurb}</p>
               </Reveal>
-              <motion.ul
+              <m.ul
                 variants={list}
                 initial="hidden"
                 whileInView="show"
@@ -35,7 +35,7 @@ export default function Skills() {
                 className="flex flex-wrap content-start gap-2.5"
               >
                 {g.skills.map((s) => (
-                  <motion.li
+                  <m.li
                     key={s}
                     variants={chip}
                     whileHover={{ y: -5, scale: 1.06 }}
@@ -43,9 +43,9 @@ export default function Skills() {
                     className="cursor-default rounded-full border border-line bg-raised px-4 py-2 text-sm transition-colors hover:border-accent hover:text-accent hover:shadow-lg hover:shadow-accent/10"
                   >
                     {s}
-                  </motion.li>
+                  </m.li>
                 ))}
-              </motion.ul>
+              </m.ul>
             </div>
           ))}
         </div>

@@ -19,7 +19,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden border-t border-line">
       <div
-        className="pointer-events-none absolute -bottom-60 left-1/2 h-[480px] w-[900px] -translate-x-1/2 animate-drift rounded-full bg-accent-deep/20 blur-[140px]"
+        className="glow-blob pointer-events-none absolute -bottom-96 left-1/2 -ml-[650px] h-[800px] w-[1300px] lg:animate-drift"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-36">

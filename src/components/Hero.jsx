@@ -1,4 +1,4 @@
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
+import { m, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { marquee, personalInfo, roles } from "../data/portfolioData";
 import { GithubIcon, LinkedinIcon, Magnetic, RotatingWords, Tilt, WordReveal, ease } from "./ui";
@@ -31,20 +31,23 @@ export default function Hero() {
     <section id="top" onPointerMove={onMove} className="relative overflow-hidden pt-18">
       <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 animate-drift rounded-full bg-accent-deep/20 blur-[140px]"
+        className="glow-blob pointer-events-none absolute -top-72 left-1/2 -ml-[600px] h-[820px] w-[1200px] lg:animate-drift"
         aria-hidden="true"
       />
-      <motion.div className="pointer-events-none absolute inset-0" style={{ background: glow }} aria-hidden="true" />
+      <m.div className="pointer-events-none absolute inset-0" style={{ background: glow }} aria-hidden="true" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-14 md:px-8 md:pt-24 lg:grid-cols-[1.5fr_1fr] lg:gap-16 lg:pb-24">
         <div>
-          <motion.p
+          <m.p
             {...rise(0)}
             className="inline-flex items-center gap-2.5 rounded-full border border-line bg-panel/70 px-4 py-2 font-mono text-xs text-muted"
           >
-            <span className="h-2 w-2 animate-pulse-dot rounded-full bg-emerald-400" />
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inset-0 animate-pulse-dot rounded-full bg-emerald-400" />
+              <span className="relative h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
             Open to opportunities &amp; collaborations
-          </motion.p>
+          </m.p>
 
           <h1
             aria-label={personalInfo.name}
@@ -60,15 +63,15 @@ export default function Hero() {
             </span>
           </h1>
 
-          <motion.p {...rise(0.45)} className="mt-6 font-mono text-sm uppercase tracking-[0.2em] text-accent">
+          <m.p {...rise(0.45)} className="mt-6 font-mono text-sm uppercase tracking-[0.2em] text-accent">
             <RotatingWords words={roles} />
-          </motion.p>
+          </m.p>
 
-          <motion.p {...rise(0.55)} className="mt-4 max-w-xl text-lg leading-relaxed text-muted text-pretty">
+          <m.p {...rise(0.55)} className="mt-4 max-w-xl text-lg leading-relaxed text-muted text-pretty">
             {personalInfo.tagline}
-          </motion.p>
+          </m.p>
 
-          <motion.div {...rise(0.65)} className="mt-9 flex flex-wrap items-center gap-3">
+          <m.div {...rise(0.65)} className="mt-9 flex flex-wrap items-center gap-3">
             <Magnetic>
               <a
                 href="#work"
@@ -112,32 +115,35 @@ export default function Hero() {
                 </a>
               </Magnetic>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.25, ease }}
+        <m.div
+          initial={{ scale: 0.96 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1, ease }}
           className="relative mx-auto w-full max-w-[340px] lg:max-w-none"
         >
-          <div className="animate-float">
+          <div className="lg:animate-float">
             <div
-              className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent/40 via-transparent to-accent-deep/40 blur-2xl"
+              className="photo-glow absolute -inset-16"
               aria-hidden="true"
             />
             <Tilt className="rounded-[1.75rem]">
               <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-panel">
                 <img
                   src={personalInfo.avatar}
+                  srcSet={personalInfo.avatarSet}
+                  sizes="(min-width: 1024px) 420px, 340px"
                   alt={`Portrait of ${personalInfo.name}`}
-                  width="1023"
-                  height="1537"
+                  width="800"
+                  height="1067"
                   fetchPriority="high"
-                  className="aspect-[4/5] w-full object-cover object-top"
+                  decoding="async"
+                  className="aspect-[3/4] w-full object-cover object-top"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060912] via-[#060912]/70 to-transparent p-5 pt-16 text-white">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2fd4ff]">Currently</p>
+                <div className="border-t border-line px-5 py-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Currently</p>
                   <p className="mt-1 font-display text-lg font-medium leading-snug">
                     Building full stack apps with React &amp; FastAPI
                   </p>
@@ -156,7 +162,7 @@ export default function Hero() {
               </Magnetic>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
       <div className="group/marquee relative overflow-hidden border-y border-line bg-panel/50 py-5" aria-hidden="true">

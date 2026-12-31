@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --color-ink: #060912;
@@ -54,12 +54,14 @@
     }
   }
   @keyframes pulse-dot {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 rgb(52 211 153 / 0.55);
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
     }
-    50% {
-      box-shadow: 0 0 0 7px rgb(52 211 153 / 0);
+    70%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
     }
   }
 }
@@ -122,6 +124,37 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Looping decorations wait until the page has finished loading and is idle,
+   so they never compete with the first render (class added in main.jsx) */
+html:not(.is-idle) .animate-marquee,
+html:not(.is-idle) .animate-drift,
+html:not(.is-idle) .animate-float,
+html:not(.is-idle) .animate-pulse-dot,
+html:not(.is-idle) .animate-blink {
+  animation-play-state: paused;
+}
+@media (min-width: 1024px) {
+  html:not(.is-idle) .lg\:animate-drift,
+  html:not(.is-idle) .lg\:animate-float {
+    animation-play-state: paused;
+  }
+}
+
+/* Soft background glows: radial gradients instead of blur() filters, which are very slow to paint */
+.glow-blob {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-deep) 22%, transparent), transparent);
+  will-change: transform;
+}
+.photo-glow {
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-accent) 22%, transparent),
+    color-mix(in srgb, var(--color-accent-deep) 10%, transparent) 60%,
+    transparent
+  );
 }
 
 /* Card glow that follows the cursor (position set by spotlightMove in ui.jsx) */

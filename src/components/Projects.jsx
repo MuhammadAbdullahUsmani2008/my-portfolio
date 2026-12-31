@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { personalInfo, projects } from "../data/portfolioData";
 import { GithubIcon, Magnetic, Reveal, SectionHeading, Tilt, ease, spotlightMove } from "./ui";
@@ -13,7 +13,7 @@ function ProjectCard({ project, index }) {
 
   return (
     <article ref={ref} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-      <motion.div
+      <m.div
         initial={{ opacity: 0, x: flip ? 60 : -60 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, margin: "-80px" }}
@@ -39,8 +39,11 @@ function ProjectCard({ project, index }) {
               </span>
             </div>
             <div className="relative overflow-hidden">
-              <motion.img
+              <m.img
                 src={project.image}
+                srcSet={project.imageSet}
+                sizes="(min-width: 1024px) 540px, 100vw"
+                decoding="async"
                 alt={`Screenshot of the ${project.title} website`}
                 width="1200"
                 height="750"
@@ -54,7 +57,7 @@ function ProjectCard({ project, index }) {
             </div>
           </a>
         </Tilt>
-      </motion.div>
+      </m.div>
 
       <div>
         <Reveal as="p" className="font-mono text-xs uppercase tracking-[0.2em] text-dim">

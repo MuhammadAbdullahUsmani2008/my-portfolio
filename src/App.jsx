@@ -1,4 +1,4 @@
-import { MotionConfig } from "framer-motion";
+import { LazyMotion, MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -8,8 +8,11 @@ import Contact from "./components/Contact";
 import BackToTop from "./components/BackToTop";
 import { ScrollProgress } from "./components/ui";
 
+const loadFeatures = () => import("./motionFeatures").then((mod) => mod.default);
+
 export default function App() {
   return (
+    <LazyMotion features={loadFeatures} strict>
     <MotionConfig reducedMotion="user">
       <ScrollProgress />
       <Navbar />
@@ -22,5 +25,6 @@ export default function App() {
       <Contact />
       <BackToTop />
     </MotionConfig>
+    </LazyMotion>
   );
 }

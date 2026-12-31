@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
 export default function BackToTop() {
@@ -15,7 +15,7 @@ export default function BackToTop() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.button
+        <m.button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
@@ -26,7 +26,7 @@ export default function BackToTop() {
           className="fixed bottom-5 right-5 z-40 grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-line bg-panel/90 text-text shadow-lg shadow-black/40 backdrop-blur transition-colors hover:border-accent hover:bg-accent hover:text-ink md:bottom-8 md:right-8"
         >
           <ArrowUp size={20} />
-        </motion.button>
+        </m.button>
       )}
     </AnimatePresence>
   );

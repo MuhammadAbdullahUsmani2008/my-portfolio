@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
 import ThemeToggle from "./ThemeToggle";
@@ -41,7 +41,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <motion.header
+    <m.header
       initial={{ y: -80 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -54,6 +54,8 @@ export default function Navbar() {
           <img
             src={personalInfo.logo}
             alt=""
+            width="40"
+            height="40"
             className="h-10 w-10 transition-transform duration-700 group-hover:rotate-[360deg]"
           />
           <span className="font-display text-lg font-semibold tracking-tight">{personalInfo.shortName}</span>
@@ -70,7 +72,7 @@ export default function Navbar() {
                 }`}
               >
                 {active === l.id && (
-                  <motion.span
+                  <m.span
                     layoutId="nav-active"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     className="absolute inset-0 rounded-full border border-line bg-raised"
@@ -109,7 +111,7 @@ export default function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.ul
+          <m.ul
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -117,7 +119,7 @@ export default function Navbar() {
             className="overflow-hidden px-5 md:hidden"
           >
             {links.map((l, i) => (
-              <motion.li
+              <m.li
                 key={l.id}
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -131,11 +133,11 @@ export default function Navbar() {
                 >
                   {l.label}
                 </a>
-              </motion.li>
+              </m.li>
             ))}
-          </motion.ul>
+          </m.ul>
         )}
       </AnimatePresence>
-    </motion.header>
+    </m.header>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
-  motion,
+  m,
   useMotionTemplate,
   useMotionValue,
   useScroll,
@@ -13,7 +13,7 @@ export const ease = [0.22, 1, 0.36, 1];
 
 /* Fade + rise when scrolled into view */
 export function Reveal({ children, delay = 0, className = "", as = "div", ...rest }) {
-  const Tag = motion[as];
+  const Tag = m[as];
   return (
     <Tag
       initial={{ opacity: 0, y: 24 }}
@@ -35,7 +35,7 @@ export function WordReveal({ text, className = "", wordClassName = "", delay = 0
     ? { whileInView: "show", viewport: { once: true, margin: "-80px" } }
     : { animate: "show" };
   return (
-    <motion.span
+    <m.span
       initial="hidden"
       {...state}
       transition={{ staggerChildren: 0.08, delayChildren: delay }}
@@ -44,16 +44,16 @@ export function WordReveal({ text, className = "", wordClassName = "", delay = 0
     >
       {words.map((w, i) => (
         <span key={i} aria-hidden="true" className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
-          <motion.span
+          <m.span
             className={`inline-block ${wordClassName}`}
             variants={{ hidden: { y: "115%" }, show: { y: 0, transition: { duration: 0.9, ease } } }}
           >
             {w}
             {i < words.length - 1 ? " " : ""}
-          </motion.span>
+          </m.span>
         </span>
       ))}
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -94,19 +94,19 @@ export function Tilt({ children, className = "", max = 8 }) {
   };
 
   return (
-    <motion.div
+    <m.div
       onPointerMove={onMove}
       onPointerLeave={reset}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
       className={`group/tilt relative ${className}`}
     >
       {children}
-      <motion.div
+      <m.div
         aria-hidden="true"
         style={{ background: glare }}
         className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100"
       />
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -129,14 +129,14 @@ export function Magnetic({ children, strength = 0.3, className = "" }) {
   };
 
   return (
-    <motion.div
+    <m.div
       onPointerMove={onMove}
       onPointerLeave={reset}
       style={{ x: sx, y: sy }}
       className={`inline-block max-w-full ${className}`}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -152,7 +152,7 @@ export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 26, restDelta: 0.001 });
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       style={{ scaleX }}
       className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-accent to-accent-deep"
@@ -174,7 +174,7 @@ export function RotatingWords({ words, interval = 2600 }) {
   return (
     <span className="relative inline-flex h-[1.6em] items-center overflow-hidden align-bottom">
       <AnimatePresence mode="wait" initial={false}>
-        <motion.span
+        <m.span
           key={words[i]}
           initial={{ y: "100%", opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -183,7 +183,7 @@ export function RotatingWords({ words, interval = 2600 }) {
           className="inline-block whitespace-nowrap"
         >
           {words[i]}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
       <span aria-hidden="true" className="ml-1.5 inline-block h-[1.1em] w-[2px] animate-blink bg-accent" />
     </span>
