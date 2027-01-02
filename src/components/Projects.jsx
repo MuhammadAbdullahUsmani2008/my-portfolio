@@ -105,7 +105,7 @@ function ProjectCard({ project, index }) {
 export default function Projects() {
   return (
     <section id="work" className="mx-auto max-w-6xl overflow-x-clip px-5 py-24 md:px-8 md:py-32">
-      <SectionHeading index="03" label="Selected work" title="Websites I've designed, built and deployed." />
+      <SectionHeading index="04" label="Selected work" title="Live websites I've worked on." />
 
       <div className="space-y-20 md:space-y-28">
         {projects.map((p, i) => (

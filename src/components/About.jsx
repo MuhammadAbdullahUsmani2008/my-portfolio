@@ -4,7 +4,7 @@ import { Reveal, SectionHeading, spotlightMove } from "./ui";
 export default function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
-      <SectionHeading index="01" label="About" title="Frontend craft, backend logic, shipped to production." />
+      <SectionHeading index="01" label="About" title="Building, testing and improving websites." />
 
       <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <div className="space-y-5 text-lg leading-relaxed text-muted">

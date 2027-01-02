@@ -1,74 +1,106 @@
 export const personalInfo = {
   name: "Muhammad Abdullah Usmani",
   shortName: "Abdullah Usmani",
-  role: "Full Stack Developer",
+  role: "Junior Web Developer",
+  title: "Junior Web Developer | IT & Digital Professional",
   location: "Pakistan",
+  phone: "0304-7469315",
+  phoneHref: "tel:+923047469315",
   email: "muhamadabdullahusmani@gmail.com",
+  portfolio: "https://muhammadabdullahusmani.com/",
   avatar: "/profile-800.webp",
   avatarSet: "/profile-480.webp 480w, /profile-800.webp 800w",
   logo: "/logo-80.webp",
   resume: "/Muhammad_Abdullah_Usmani_Resume.pdf",
   github: "https://github.com/MuhammadAbdullahUsmani2008",
-  linkedin: "https://www.linkedin.com/in/muhammad-abdullah-a31b16331/",
+  linkedin: "https://linkedin.com/in/muhammad-abdullah-a31b16331/",
   tagline:
-    "I build modern, responsive web applications end to end - React and Next.js on the front, Python, FastAPI and MongoDB on the back, deployed on Cloudflare and Vercel.",
+    "Early-career web developer with practical experience in website development, AI-assisted coding, testing, debugging and digital content support.",
   about: [
-    "I'm a full stack developer focused on building websites and web apps that are fast, responsive and genuinely easy to use.",
-    "I started on the frontend with HTML, CSS, JavaScript and React, then moved down the stack - today I build APIs with Python and FastAPI, connect them to MongoDB, and ship the whole thing to production myself.",
-    "Most of my recent work has been for humanitarian and mission-driven organisations, where a clear, trustworthy website directly helps real people.",
+    "I'm an early-career web developer with practical experience in website development, AI-assisted coding, testing, debugging and digital content support.",
+    "I've contributed to live web projects and to company social media activities, working with custom code as well as AI-assisted (vibe-coding) workflows.",
+    "I'm interested in junior web development and IT/digital opportunities.",
   ],
 };
 
 export const roles = [
-  "Full Stack Developer",
-  "React & Next.js Developer",
-  "FastAPI & MongoDB Developer",
-  "WordPress Developer",
+  "Junior Web Developer",
+  "IT & Digital Professional",
+  "Website Development",
+  "Testing & Debugging",
 ];
 
 export const facts = [
-  { label: "Role", value: "Full Stack Developer" },
+  { label: "Role", value: "Junior Web Developer | IT & Digital Professional" },
   { label: "Based in", value: "Pakistan" },
-  { label: "Education", value: "ICS - Army College, Federal Board (2026)" },
-  { label: "Focus", value: "React · FastAPI · MongoDB" },
+  { label: "Education", value: "ICS (81%) - Army College, Federal Board, 2026" },
+  { label: "Qualification", value: "Hafiz-e-Quran" },
+];
+
+export const experience = [
+  {
+    id: "wise",
+    company: "Wise Technologies",
+    role: "Web Developer Intern",
+    period: "17 September 2026 - 17 December 2026",
+    points: [
+      "Worked on website development using custom coding and AI-assisted (vibe-coding) workflows.",
+      "Contributed to website implementation, debugging, and improvement tasks.",
+      "Supported the management of company social media pages.",
+    ],
+  },
+  {
+    id: "chatgrain",
+    company: "ChatGrain",
+    role: "Project Testing & Debugging",
+    period: "Ongoing",
+    link: "https://chatgrain.com/",
+    host: "chatgrain.com",
+    points: [
+      "Currently testing and debugging an AI-agent platform, identifying functional issues and verifying fixes.",
+      "The platform was initially developed by another team member.",
+    ],
+  },
 ];
 
 export const skillGroups = [
   {
-    id: "frontend",
-    title: "Frontend",
-    blurb: "Responsive, interactive interfaces built from reusable components.",
-    skills: ["React", "Next.js", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Framer Motion", "Vite"],
+    id: "web",
+    title: "Web Development",
+    blurb: "Responsive, interactive interfaces for the browser.",
+    skills: ["HTML", "CSS", "JavaScript", "React", "Next.js"],
   },
   {
     id: "backend",
-    title: "Backend",
-    blurb: "APIs and data layers that the interface can rely on.",
-    skills: ["Python", "FastAPI", "MongoDB", "PyMongo", "REST APIs", "Database Integration"],
-  },
-  {
-    id: "cms",
-    title: "CMS & E-commerce",
-    blurb: "Content-managed sites and online stores that clients can run themselves.",
-    skills: ["WordPress", "WooCommerce", "Elementor"],
+    title: "Backend & Database",
+    blurb: "APIs and data layers behind the interface.",
+    skills: ["Python", "FastAPI", "MongoDB", "PyMongo"],
   },
   {
     id: "deploy",
     title: "Tools & Deployment",
-    blurb: "From first commit to a live, production URL.",
+    blurb: "Version control and getting sites live.",
     skills: ["Git", "GitHub", "Cloudflare", "Vercel", "Netlify"],
+  },
+  {
+    id: "cms",
+    title: "CMS & Digital",
+    blurb: "Content-managed sites, online stores and digital content.",
+    skills: ["WordPress", "WooCommerce", "Social Media Management", "Video Editing"],
   },
 ];
 
 export const marquee = [
+  "HTML",
+  "CSS",
+  "JavaScript",
   "React",
   "Next.js",
-  "JavaScript",
-  "Tailwind CSS",
   "Python",
   "FastAPI",
   "MongoDB",
-  "REST APIs",
+  "WordPress",
+  "WooCommerce",
   "Git & GitHub",
   "Cloudflare",
   "Vercel",
@@ -78,18 +110,18 @@ export const marquee = [
 export const services = [
   {
     step: "01",
-    title: "Interface",
-    text: "Responsive websites and interactive UIs with React, state, forms and reusable components.",
+    title: "Website development",
+    text: "Websites built with HTML, CSS, JavaScript, React and Next.js, using custom code and AI-assisted workflows.",
   },
   {
     step: "02",
-    title: "Backend",
-    text: "APIs with Python and FastAPI, backed by MongoDB, wired cleanly into the frontend.",
+    title: "Testing & debugging",
+    text: "Checking functionality, identifying issues and verifying fixes on live web projects and platforms.",
   },
   {
     step: "03",
-    title: "Deployment",
-    text: "Production setup on Cloudflare, Vercel and Netlify, with Git and GitHub for source control.",
+    title: "Deployment & digital",
+    text: "Deploying on Cloudflare, Vercel and Netlify, plus WordPress, WooCommerce and social media support.",
   },
 ];
 

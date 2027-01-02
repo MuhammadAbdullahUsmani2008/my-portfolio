@@ -6,6 +6,7 @@ import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "work", label: "Work" },
   { id: "contact", label: "Contact" },
@@ -22,6 +23,15 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Closing the mobile menu in the same click cancels the browser's own jump, so scroll once it has closed
+  const goToSection = (e, id) => {
+    e.preventDefault();
+    setOpen(false);
+    history.replaceState(null, "", `#${id}`);
+    // Wait for the 0.25s close animation, otherwise it interrupts the smooth scroll
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+  };
 
   // Highlight the nav link of the section currently in the middle of the screen
   useEffect(() => {
@@ -58,16 +68,16 @@ export default function Navbar() {
             height="40"
             className="h-10 w-10 transition-transform duration-700 group-hover:rotate-[360deg]"
           />
-          <span className="font-display text-lg font-semibold tracking-tight">{personalInfo.shortName}</span>
+          <span className="whitespace-nowrap font-display text-lg font-semibold tracking-tight">{personalInfo.shortName}</span>
         </a>
 
-        <ul className="hidden items-center gap-2 text-sm md:flex">
+        <ul className="hidden items-center gap-1 text-sm md:flex lg:gap-2">
           {links.map((l) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
                 aria-current={active === l.id ? "true" : undefined}
-                className={`relative block rounded-full px-4 py-2 transition-colors hover:text-text ${
+                className={`relative block rounded-full px-3 py-2 transition-colors lg:px-4 hover:text-text ${
                   active === l.id ? "text-text" : "text-muted"
                 }`}
               >
@@ -85,7 +95,7 @@ export default function Navbar() {
           <li className="ml-2">
             <ThemeToggle />
           </li>
-          <li className="ml-1">
+          <li className="ml-1 hidden lg:block">
             <a
               href={`mailto:${personalInfo.email}`}
               className="block rounded-full border border-line bg-panel px-5 py-2.5 font-medium text-text transition-colors hover:border-accent hover:text-accent"
@@ -128,7 +138,7 @@ export default function Navbar() {
               >
                 <a
                   href={`#${l.id}`}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => goToSection(e, l.id)}
                   className="block py-4 font-display text-2xl font-medium"
                 >
                   {l.label}

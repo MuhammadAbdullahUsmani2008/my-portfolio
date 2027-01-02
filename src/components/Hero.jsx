@@ -88,7 +88,7 @@ export default function Hero() {
                 className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-6 py-3.5 font-medium transition-colors hover:border-accent hover:text-accent"
               >
                 <Download size={17} />
-                Resume
+                Download CV
               </a>
             </Magnetic>
             <div className="flex items-center gap-2 sm:ml-2">
@@ -145,7 +145,7 @@ export default function Hero() {
                 <div className="border-t border-line px-5 py-4">
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Currently</p>
                   <p className="mt-1 font-display text-lg font-medium leading-snug">
-                    Building full stack apps with React &amp; FastAPI
+                    Testing &amp; debugging an AI-agent platform at ChatGrain
                   </p>
                 </div>
               </div>

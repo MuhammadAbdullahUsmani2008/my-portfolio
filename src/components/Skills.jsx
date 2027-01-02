@@ -15,7 +15,7 @@ export default function Skills() {
   return (
     <section id="skills" className="border-y border-line bg-panel/40">
       <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
-        <SectionHeading index="02" label="Skills" title="The stack I work across." />
+        <SectionHeading index="03" label="Skills" title="The stack I work across." />
 
         <div className="border-t border-line">
           {skillGroups.map((g, i) => (

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Phone } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
 import { GithubIcon, LinkedinIcon, Magnetic, Reveal, WordReveal } from "./ui";
 
@@ -24,7 +24,7 @@ export default function Contact() {
       />
       <div className="relative mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-36">
         <Reveal as="p" className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-          <span className="text-dim">04 /</span> Contact
+          <span className="text-dim">05 /</span> Contact
         </Reveal>
         <h2 className="mt-5 font-display text-[clamp(2.5rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.03em]">
           <WordReveal text="Have a project" inView />
@@ -34,8 +34,8 @@ export default function Contact() {
         </h2>
         <Reveal delay={0.2}>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-            I&apos;m open to freelance projects, collaborations and full-time roles. Send me a message and I&apos;ll
-            get back to you.
+            I&apos;m interested in junior web development and IT/digital opportunities. Send me a message or give me a
+            call and I&apos;ll get back to you.
           </p>
         </Reveal>
 
@@ -60,6 +60,9 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={0.15} className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-muted">
+          <a href={personalInfo.phoneHref} className="inline-flex items-center gap-2 transition-colors hover:text-accent">
+            <Phone size={18} /> {personalInfo.phone}
+          </a>
           <a
             href={personalInfo.github}
             target="_blank"
